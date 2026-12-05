@@ -39,6 +39,16 @@
       "author": "Phòng Hợp tác Quốc tế",
       "publishedAt": "2026-06-02T10:15:00+07:00",
       "category": "Hợp tác quốc tế"
+    },
+    {
+      "id": 5,
+      "title": "Devops mốc 0",
+      "summary": "Kiểm thử và triển khai ",
+      "content": "Chạy thành công",
+      "thumbnail": "https://vimaru.edu.vn/sites/files/logo.png",
+      "author": "Đoàn Thị Phương",
+      "category": "Tin tức",
+      "publishedAt": "2026-12-05T17:09:51.924Z"
     }
   ]
 }
