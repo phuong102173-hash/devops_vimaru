@@ -1,0 +1,44 @@
+﻿services:
+  auth-service:
+    build: ./auth-service
+    container_name: vimaru-auth-service
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - JWT_SECRET=vimaru_devops_secret_2026
+    networks:
+      - vimaru-network
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: vimaru-backend-service
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - AUTH_SERVICE_URL=http://auth-service:5000
+    depends_on:
+      - auth-service
+    volumes:
+      - ./backend/data:/app/data
+    networks:
+      - vimaru-network
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: vimaru-frontend-service
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+      - auth-service
+    networks:
+      - vimaru-network
+    restart: unless-stopped
+
+networks:
+  vimaru-network:
+    driver: bridge
